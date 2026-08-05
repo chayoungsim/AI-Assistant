@@ -1,0 +1,93 @@
+@use '@/styles/abstracts' as *;
+
+.trustSection {
+    width: 100%;
+    padding: var(--spacing-9) 0;
+    background: var(--color-surface);
+}
+
+.inner {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 var(--spacing-5);
+}
+
+.sectionHeader {
+    margin-bottom: var(--spacing-7);
+    text-align: center;
+}
+
+.subtitle {
+    display: block;
+    margin-bottom: var(--spacing-2);
+    font-family: var(--font-en);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.1em;
+    color: var(--color-secondary);
+}
+
+.title {
+    font-family: var(--font-kr);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.4;
+    color: var(--color-text);
+}
+
+.clientGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-7);
+    list-style: none;
+
+    @include respond(md) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond(lg) {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+.clientLogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 8rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    font-family: var(--font-en);
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-muted);
+    text-align: center;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+
+    &:hover {
+        border-color: var(--color-secondary);
+        color: var(--color-text);
+    }
+}
+
+.certList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-3);
+    list-style: none;
+}
+
+.certBadge {
+    padding: var(--spacing-2) var(--spacing-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    background: var(--color-background);
+}

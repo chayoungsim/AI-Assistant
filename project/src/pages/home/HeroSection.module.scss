@@ -1,0 +1,190 @@
+@use '@/styles/abstracts' as *;
+
+.heroSection {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 56rem;
+    max-height: 90rem;
+    overflow: hidden;
+    background: var(--color-primary);
+}
+
+.swiperContainer,
+.slide {
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: relative;
+}
+
+.videoBackground {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+// 비디오 위 딤 처리로 텍스트 가독성 확보. 이 히어로 내부에서만 쓰이는 로컬 스태킹
+// 순서이므로 전역 z() 스케일(abstracts/z-index) 대신 0~2 상대값을 사용합니다.
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(10, 25, 47, 0.55) 0%, rgba(10, 25, 47, 0.78) 100%);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 var(--spacing-5);
+    text-align: center;
+    color: var(--color-white);
+
+    @include respond(lg) {
+        align-items: flex-start;
+        padding: 0 var(--spacing-8);
+        text-align: left;
+    }
+}
+
+.title {
+    @include heading-fluid(2.6rem, 4.4rem);
+
+    max-width: 76rem;
+    margin-bottom: var(--spacing-4);
+    font-family: var(--font-kr);
+    color: var(--color-white);
+}
+
+.subtitle {
+    max-width: 60rem;
+    margin-bottom: var(--spacing-6);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--color-gray-300);
+
+    @include respond(lg) {
+        font-size: var(--text-lg);
+    }
+}
+
+.buttonGroup {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-3);
+
+    @include respond(lg) {
+        justify-content: flex-start;
+    }
+}
+
+.primaryButton,
+.secondaryButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-3) var(--spacing-6);
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-bold);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-2px);
+    }
+}
+
+.primaryButton {
+    border: none;
+    background: var(--color-secondary);
+    color: var(--color-white);
+    box-shadow: var(--shadow-hover);
+}
+
+.secondaryButton {
+    background: transparent;
+    color: var(--color-white);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+// 하단 중앙 컨트롤 바 — 이전/다음, 페이지네이션, 자동재생 토글
+.controls {
+    position: absolute;
+    bottom: var(--spacing-6);
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    transform: translateX(-50%);
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+
+    :global(.swiper-pagination-bullet) {
+        width: 0.8rem;
+        height: 0.8rem;
+        background: var(--color-white);
+        opacity: 0.5;
+        transition:
+            opacity 0.2s ease,
+            width 0.2s ease;
+    }
+
+    :global(.swiper-pagination-bullet-active) {
+        width: 2rem;
+        border-radius: var(--radius-sm);
+        opacity: 1;
+    }
+}
+
+.navButton,
+.playToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-circle);
+    background: rgba(10, 25, 47, 0.35);
+    color: var(--color-white);
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+    svg {
+        width: 1.8rem;
+        height: 1.8rem;
+    }
+
+    &:hover {
+        border-color: var(--color-white);
+        background: rgba(10, 25, 47, 0.55);
+    }
+
+    // 어두운 히어로 배경 위에서는 전역 focus-ring(--color-primary, 딥 네이비)이
+    // 배경과 거의 구분되지 않으므로 이 컨트롤 바에서만 밝은 색으로 덮어씁니다.
+    &:focus-visible {
+        outline-color: var(--color-white);
+    }
+}
