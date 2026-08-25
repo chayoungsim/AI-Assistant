@@ -19,17 +19,15 @@
 
 ### 2.1 브랜드 핵심 가치
 
-- 신뢰성: 기업/공공기관 대상 서비스에 적합한 안정적 이미지
-- 기술력: IT 인프라, 유지보수, 아웃소싱 분야의 전문성 표현
-- 명료성: 정보 구조가 명확하고 사용자가 빠르게 이해할 수 있는 UI
-- 실용성: 문의 전환과 정보 탐색에 최적화된 경험
+**신뢰성 (Trust)**: 엔터프라이즈 B2B 고객에게 안정감과 믿음을 주는 브랜드 이미지
+**기술력 (Technology)**: IT 인프라, 아웃소싱 분야의 전문성과 혁신성을 시각적으로 표현
+**명료성 (Clarity)**: 복잡한 B2B 서비스 정보를 명확한 구조와 가독성 높은 UI로 쉽게 전달
 
 ### 2.2 디자인 톤앤매너
 
-- 딥 네이비 기반의 엔터프라이즈형 레이아웃
-- 기술적이고 세련된 블루 액센트 사용
-- 여백과 카드형 구조를 통해 정보 가독성 확보
-- 인터랙티브 요소는 단순하고 직관적으로 구성
+**신뢰 (Trust)**: 딥 네이비(`--color-primary`)를 기본으로 사용하여 안정적이고 무게감 있는 엔터프라이즈 이미지를 구축합니다.
+**기술 (Technology)**: 선명한 블루(`--color-secondary`)를 포인트로 사용하여 IT 전문성과 혁신적인 기술력을 표현합니다.
+**명료 (Clarity)**: 충분한 여백과 카드형 레이아웃, 명확한 타이포그래피 위계를 통해 복잡한 B2B 정보를 쉽게 전달합니다.
 
 ---
 
@@ -45,11 +43,11 @@
 
 #### UI 컬러
 
-- `--color-bg`: `#F8FAFC`
-- `--color-surface`: `#FFFFFF`
-- `--color-text`: `#0F172A`
-- `--color-text-muted`: `#64748B`
-- `--color-border`: `#E2E8F0`
+- `--color-bg`: `#F8FAFC` (Clean Gray)
+- `--color-surface`: `#FFFFFF` (White)
+- `--color-text`: `#0F172A` (Slate 900)
+- `--color-text-muted`: `#64748B` (Slate 500)
+- `--color-border`: `#E2E8F0` (Slate 200)
 - `--color-success`: `#10B981`
 - `--color-warning`: `#F59E0B`
 - `--color-danger`: `#EF4444`
@@ -70,18 +68,20 @@
 
 - `--text-xs`: `0.75rem` / `12px`
 - `--text-sm`: `0.875rem` / `14px`
-- `--text-base`: `1rem` / `16px`
-- `--text-lg`: `1.125rem` / `18px`
-- `--text-xl`: `1.35rem` / `21px`
-- `--text-2xl`: `2rem` / `32px`
-- `--text-3xl`: `2.75rem` / `44px`
+- `--color-bg`: `#F8FAFC` (Clean Gray)
+- `--color-surface`: `#FFFFFF` (White)
+- `--color-text`: `#0F172A` (Slate 900)
+- `--color-text-muted`: `#64748B` (Slate 500)
+- `--color-border`: `#E2E8F0` (Slate 200)
+- `--color-success`: `#10B981`
+- `--color-warning`: `#F59E0B`
+- `--color-danger`: `#EF4444`
 
 #### 제목/본문 스타일
-
-- Hero title: `700` / `1.2`
-- Section title: `700` / `1.3`
-- Card title: `600` / `1.4`
-- Body text: `400` / `1.6`
+- Hero title (H1): `font-weight: 700` / `line-height: 1.2`
+- Section title (H2): `font-weight: 700` / `line-height: 1.3`
+- Card title (H3): `font-weight: 600` / `line-height: 1.4`
+- Body text: `font-weight: 400` / `line-height: 1.6`
 
 ### 3.3 간격 토큰 (Spacing Tokens)
 
@@ -126,47 +126,52 @@
 
 ### 5.1 버튼 (Buttons)
 
-#### Primary Button
+#### Primary Button (주요 CTA)
 
 - 배경: `--color-secondary`
 - 텍스트: `#FFFFFF`
-- Hover: 밝은 블루/그라디언트 강조
-- 사용처: 문의/CTA
+- Hover: 배경색이 살짝 어두워지며 그림자 강조
+- 사용처: '견적 및 문의', '상담 신청하기' 등 가장 중요한 행동 유도
 
-#### Secondary Button
+#### Secondary Button (보조)
 
-- 배경: 투명 또는 흰색
+- 배경: `--color-surface`
 - 테두리: `--color-border`
 - 텍스트: `--color-text`
-- 사용처: 회사소개/보조 CTA
+- Hover: 배경색이 `--color-bg`로 변경
+- 사용처: '회사소개 보기', '더 알아보기' 등
 
 #### 버튼 규칙
 
-- `type="button"` 명시
-- 최소 높이: `48px`
-- 패딩: `12px 24px`
+- 모든 `<button>` 태그에 `type="button"` 명시 (submit이 아닐 경우)
+- 최소 높이: `var(--space-7)` (48px)
+- 패딩: `var(--space-3) var(--space-5)` (12px 24px)
+- Radius: `var(--radius-sm)` (6px)
 
 ### 5.2 카드 (Cards)
 
-- 배경: `--color-surface`
-- 테두리: `1px solid --color-border`
-- Radius: `12px`
-- Shadow: `--shadow-card`
-- Hover 시 약한 그림자 확장
+- **구조**: 이미지(옵션) + 제목 + 요약 텍스트 + 링크
+- **스타일**:
+  - 배경: `var(--color-surface)`
+  - 테두리: `1px solid var(--color-border)`
+  - Radius: `var(--radius-md)` (12px)
+  - Shadow: `var(--shadow-card)`
+- **인터랙션**:
+  - Hover 시 그림자가 `var(--shadow-hover)`로 확장되며 위로 살짝 떠오르는 효과 적용 (`transform: translateY(-4px)`)
 
 ### 5.3 폼 요소 (Form Controls)
 
-- 입력창 기본 테두리: `#CBD5E1`
-- Focus 상태: `--color-secondary`
-- 에러 상태: `--color-danger`
-- 라벨은 명확하게 표시하고 접근성 기준에 맞게 구성
+- **기본 상태**: `1px solid var(--color-border)`
+- **Focus 상태**: 테두리 색상이 `var(--color-secondary)`로 변경
+- **에러 상태**: 테두리 색상이 `var(--color-danger)`로 변경 및 에러 메시지 노출
+- **접근성**: 모든 `<input>`에 대응하는 `<label>`을 제공하고 `id`와 `for`로 연결
 
 ### 5.4 헤더 / GNB
 
-- 로고는 좌측 고정
-- 주요 메뉴는 Desktop에서 수평 정렬
-- Mobile에서는 햄버거 메뉴로 축약
-- CTA 버튼은 우측에 배치
+- **레이아웃**: 로고 - GNB 메뉴 - CTA 버튼(`견적 및 문의`)
+- **동작**: 스크롤 시 상단에 고정되는 `Sticky Header` 적용
+- **배경**: `var(--color-primary)`
+- **모바일**: 햄버거 메뉴 아이콘으로 전환, 클릭 시 전체 메뉴 패널 노출
 
 ### 5.5 섹션 타이틀
 

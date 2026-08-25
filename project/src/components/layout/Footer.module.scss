@@ -1,0 +1,191 @@
+@use "@/styles/abstracts" as *;
+
+.footer {
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.inner {
+  padding-top: $space-8;
+  padding-bottom: $space-6;
+}
+
+// ─────────────────────────────────────────────
+// 상단: 브랜드/SNS + 사이트맵 컬럼
+// ─────────────────────────────────────────────
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  padding-bottom: $space-7;
+
+  @include respond("lg") {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: $space-7;
+  }
+}
+
+.brand {
+  flex-shrink: 0;
+}
+
+.logo {
+  display: inline-block;
+  font-family: $font-en;
+  font-size: $text-xl;
+  font-weight: $font-weight-bold;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.snsList {
+  display: flex;
+  gap: $space-3;
+  margin-top: $space-5;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: $radius-circle;
+    color: var(--color-text-muted);
+    font-size: 1.6rem;
+    @include hover-opacity(0.7);
+  }
+}
+
+.siteMap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-6 $space-5;
+
+  @include respond("md") {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include respond("lg") {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: $space-5;
+  }
+}
+
+.siteMapColumn {
+  ul {
+    @include flex-col($space-3);
+    margin-top: $space-4;
+  }
+}
+
+.siteMapTitle {
+  font-size: $text-base;
+  font-weight: $font-weight-bold;
+  color: var(--color-text);
+}
+
+.siteMap a {
+  color: var(--color-text-muted);
+  font-size: $text-sm;
+
+  &:hover {
+    color: var(--color-secondary);
+    text-decoration: none;
+  }
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+// ─────────────────────────────────────────────
+// 하단: 회사정보 + 약관/패밀리사이트 + 카피라이트
+// ─────────────────────────────────────────────
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  padding-top: $space-6;
+
+  @include respond("lg") {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+.companyInfo {
+  font-size: $text-xs;
+  line-height: 1.8;
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 $space-3;
+  }
+
+  strong {
+    color: var(--color-text);
+    font-weight: $font-weight-bold;
+  }
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: var(--color-secondary);
+    }
+  }
+}
+
+.utility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-5;
+  flex-shrink: 0;
+}
+
+.legalLinks {
+  display: flex;
+  gap: $space-5;
+  font-size: $text-sm;
+
+  a {
+    color: var(--color-text-muted);
+  }
+}
+
+.emphasis {
+  color: var(--color-secondary) !important;
+  font-weight: $font-weight-bold;
+}
+
+.familySite {
+  select {
+    padding: $space-2 $space-4;
+    border: 1px solid var(--color-border);
+    border-radius: $radius-sm;
+    background-color: transparent;
+    color: var(--color-text);
+    font-size: $text-sm;
+    cursor: pointer;
+
+    option {
+      color: $color-text;
+    }
+  }
+}
+
+.copyright {
+  margin-top: $space-6;
+  font-family: $font-en;
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,80 @@
+@use "sass:color";
+@use "@/styles/abstracts" as *;
+
+//
+// Button Component
+//
+// 이 파일은 프로젝트의 공통 버튼 스타일을 정의합니다.
+// 디자인 시스템 토큰을 기반으로 작성되었습니다.
+//
+// 문서: c:\AI-Assistant\docs\05-design-system.md
+//
+
+.button {
+  // --- 기본 구조 및 정렬 ---
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+
+  // --- 사이즈 및 간격 ---
+  min-height: $space-7; // 48px
+  padding: $space-3 $space-5; // 12px 24px
+
+  // --- 타이포그래피 ---
+  font-family: $font-kr;
+  font-weight: 700; // Bold
+  font-size: $text-base; // 16px
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+
+  // --- 디자인 및 인터랙션 ---
+  border: 1px solid transparent; // Secondary 버튼과의 레이아웃 쉬프트 방지
+  border-radius: $radius-sm; // 6px
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  // --- 비활성화 상태 ---
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+// --- Primary Button (주요 CTA) ---
+.primary {
+  background-color: $color-secondary;
+  color: $color-surface;
+
+  &:hover:not(:disabled) {
+    //background-color: darken($color-secondary, 5%);
+    box-shadow: $shadow-hover;
+  }
+}
+
+// --- Secondary Button (보조) ---
+.secondary {
+  background-color: $color-surface;
+  color: $color-text;
+  border-color: $color-border;
+
+  &:hover:not(:disabled) {
+    background-color: $color-bg;
+    border-color: $color-border-hover;
+  }
+}
+
+// TODO: 아이콘 버튼, 사이즈(small, large) 등 추가적인 베리에이션이 필요할 경우 여기에 정의합니다.

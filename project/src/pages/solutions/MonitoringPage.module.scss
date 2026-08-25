@@ -1,0 +1,191 @@
+@use "@/styles/abstracts" as *;
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+.section {
+  padding-bottom: $space-8;
+  margin-bottom: $space-8;
+  border-bottom: 1px solid $color-border;
+
+  &:last-of-type {
+    padding-bottom: 0;
+    margin-bottom: $space-7;
+    border-bottom: none;
+  }
+}
+
+.productHeading {
+  margin-bottom: $space-5;
+  text-align: center;
+}
+
+.productBadge {
+  display: inline-block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+.productTitle {
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-xl;
+  font-weight: 800;
+  color: $color-text;
+}
+
+.productDesc {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: $text-sm;
+  line-height: 1.7;
+  color: $color-text-muted;
+}
+
+// --- Feature Grid -------------------------------------------------------------
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  margin-bottom: $space-6;
+  list-style: none;
+
+  @include respond(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.featureCard {
+  padding: $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+.featureTitle {
+  margin-bottom: $space-2;
+  font-size: $text-base;
+  font-weight: 700;
+  color: $color-secondary;
+}
+
+.featureDesc {
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text-muted;
+}
+
+.featureCardSimple {
+  padding: $space-4 $space-5;
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+// --- Spec Sheet -----------------------------------------------------------------
+
+.specLabel {
+  margin-bottom: $space-3;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.specBlock {
+  margin-bottom: $space-6;
+}
+
+.tierList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-3;
+  list-style: none;
+  counter-reset: tier;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tierItem {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-4;
+  text-align: center;
+  background-color: $color-bg;
+  border-radius: $radius-sm;
+}
+
+.tierName {
+  font-family: $font-en;
+  font-size: $text-base;
+  font-weight: 800;
+  color: $color-secondary;
+}
+
+.tierDesc {
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.roadmapBlock {
+  padding: $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.roadmapList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-bottom: $space-3;
+  list-style: none;
+}
+
+.roadmapItem {
+  position: relative;
+  padding-left: $space-4;
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    background-color: $color-secondary;
+    border-radius: $radius-circle;
+  }
+}
+
+.roadmapNote {
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+// --- CTA ------------------------------------------------------------------
+
+.ctaWrapper {
+  text-align: center;
+}

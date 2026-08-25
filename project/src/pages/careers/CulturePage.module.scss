@@ -1,0 +1,89 @@
+@use "@/styles/abstracts" as *;
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+.section {
+  margin-bottom: $space-8;
+}
+
+.sectionHeading {
+  margin-bottom: $space-5;
+  text-align: center;
+}
+
+.sectionTitle {
+  margin-top: $space-1;
+  font-family: $font-kr;
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $color-text;
+}
+
+// --- 우리가 찾는 사람 ---------------------------------------------------------
+
+.roleGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-3;
+  list-style: none;
+}
+
+.roleCard {
+  padding: $space-3 $space-6;
+  font-size: $text-base;
+  font-weight: 700;
+  color: $color-secondary;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+// --- 조직문화 -----------------------------------------------------------------
+
+.cultureGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  list-style: none;
+
+  @include respond(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cultureCard {
+  padding: $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+.cultureTitle {
+  margin-bottom: $space-2;
+  font-size: $text-base;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.cultureDesc {
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text-muted;
+}
+
+// --- CTA ------------------------------------------------------------------
+
+.ctaWrapper {
+  text-align: center;
+}

@@ -2,9 +2,9 @@ import { Outlet } from "react-router-dom"
 
 const Container = () => {
     return (
-        <div id="container">
+        <main id="container">
             <Outlet />
-        </div>
+        </main>
     )
 }
 

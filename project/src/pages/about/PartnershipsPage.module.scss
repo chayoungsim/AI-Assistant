@@ -1,0 +1,174 @@
+@use "@/styles/abstracts" as *;
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+.section {
+  margin-bottom: $space-8;
+
+  &:last-of-type {
+    margin-bottom: $space-7;
+  }
+}
+
+.sectionHeading {
+  margin-bottom: $space-5;
+  text-align: center;
+}
+
+.sectionTitle {
+  margin-top: $space-1;
+  font-family: $font-kr;
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.sectionDesc {
+  max-width: 560px;
+  margin: $space-2 auto 0;
+  font-size: $text-sm;
+  color: $color-text-muted;
+}
+
+// --- 공식 파트너 뱃지 -------------------------------------------------------
+
+.badgeGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-5;
+  list-style: none;
+}
+
+.badgeCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  padding: $space-5 $space-6;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.badgeLogo {
+  max-width: 160px;
+  max-height: 56px;
+  object-fit: contain;
+}
+
+// --- Microsoft Advanced Specializations ------------------------------------
+
+.specGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  list-style: none;
+
+  @include respond(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.specCard {
+  padding: $space-5;
+  text-align: center;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+.specIcon {
+  margin-bottom: $space-3;
+}
+
+.specCategory {
+  margin-bottom: $space-3;
+  font-family: $font-en;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-secondary;
+}
+
+.specList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  list-style: none;
+  text-align: left;
+}
+
+.specItem {
+  position: relative;
+  padding-left: $space-4;
+  font-size: $text-sm;
+  line-height: 1.5;
+  color: $color-text;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    background-color: $color-text-muted;
+    border-radius: $radius-circle;
+  }
+}
+
+// --- 기술 파트너십 & 솔루션 --------------------------------------------------
+
+.techGroups {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.techGroupTitle {
+  margin-bottom: $space-3;
+  font-size: $text-base;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  list-style: none;
+}
+
+.techBadge {
+  padding: $space-2 $space-5;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-text-muted;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: $color-text;
+    border-color: $color-border-hover;
+  }
+}
+
+// --- CTA --------------------------------------------------------------------
+
+.ctaWrapper {
+  text-align: center;
+}

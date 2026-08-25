@@ -1,0 +1,340 @@
+@use "@/styles/abstracts" as *;
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+// --- Tab Switcher -----------------------------------------------------------
+
+.tabList {
+  display: flex;
+  justify-content: center;
+  gap: $space-3;
+  margin-bottom: $space-7;
+}
+
+.tabButton {
+  padding: $space-3 $space-6;
+  font-family: $font-en;
+  font-size: $text-base;
+  font-weight: 700;
+  color: $color-text-muted;
+  cursor: pointer;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: $color-text;
+  }
+
+  &[aria-selected="true"] {
+    color: $color-surface;
+    background-color: $color-secondary;
+    border-color: $color-secondary;
+  }
+}
+
+.tabPanel {
+  // max-width: 960px;
+  margin: 0 auto;
+}
+
+.tabIntro {
+  max-width: 720px;
+  padding: 0 $space-5;
+  margin: 0 auto $space-7;
+  font-size: $text-base;
+  line-height: 1.7;
+  text-align: center;
+  color: $color-text-muted;
+}
+
+.subSection {
+  margin-bottom: $space-8;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.subTitle {
+  margin-bottom: $space-4;
+  font-family: $font-kr;
+  font-size: $text-lg;
+  font-weight: 700;
+  text-align: center;
+  color: $color-text;
+}
+
+// --- Spec Table (NetApp Storage) --------------------------------------------
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.specTable {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  th,
+  td {
+    padding: $space-3 $space-4;
+    font-size: $text-sm;
+    text-align: left;
+    border-bottom: 1px solid $color-border;
+  }
+
+  thead th {
+    font-family: $font-en;
+    font-size: $text-xs;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $color-surface;
+    background-color: $color-primary;
+  }
+
+  tbody th {
+    font-weight: 700;
+    color: $color-secondary;
+    background-color: $color-bg;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.tableNote {
+  margin-top: $space-3;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+// --- Icon Grid (NetApp Cloud Service / Cloud Z) -----------------------------
+
+.iconGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  list-style: none;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.iconCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $space-5;
+  text-align: center;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+.iconImg {
+  margin-bottom: $space-3;
+}
+
+.iconImgLg {
+  height: 64px;
+  width: auto;
+  margin-bottom: $space-3;
+}
+
+.iconCardTitle {
+  margin-bottom: $space-2;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-secondary;
+}
+
+.iconCardDesc {
+  font-size: $text-xs;
+  line-height: 1.6;
+  color: $color-text-muted;
+}
+
+// --- Simple List (NetApp HCI) ------------------------------------------------
+
+.simpleList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  list-style: none;
+}
+
+.simpleListItem {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-4;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+
+  strong {
+    font-size: $text-sm;
+    font-weight: 700;
+    color: $color-text;
+  }
+
+  span {
+    font-size: $text-xs;
+    color: $color-text-muted;
+  }
+}
+
+// --- Oracle 라인업 카드 --------------------------------------------------------
+
+.vendorLogo {
+  display: block;
+  height: 40px;
+  width: auto;
+  margin: 0 auto $space-7;
+}
+
+.lineupList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  list-style: none;
+}
+
+.lineupCard {
+  padding: $space-6;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+.modelBadgeList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-2;
+  margin-bottom: $space-5;
+  list-style: none;
+}
+
+.modelBadge {
+  padding: $space-1 $space-3;
+  font-family: $font-en;
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $color-secondary;
+  background-color: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+}
+
+.featureList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-3;
+  margin-bottom: $space-4;
+  list-style: none;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.featureListItem {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-3;
+  background-color: $color-bg;
+  border-radius: $radius-sm;
+
+  strong {
+    font-size: $text-sm;
+    font-weight: 700;
+    color: $color-text;
+  }
+
+  span {
+    font-size: $text-xs;
+    line-height: 1.5;
+    color: $color-text-muted;
+  }
+}
+
+.lineupNote {
+  font-size: $text-xs;
+  line-height: 1.6;
+  text-align: center;
+  color: $color-text-muted;
+}
+
+// --- Cloud Z 제공사 로고 -------------------------------------------------------
+
+.providerList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: $space-6;
+  margin-bottom: $space-8;
+  list-style: none;
+}
+
+.providerItem img {
+  height: 32px;
+  width: auto;
+}
+
+// --- Cloud Z 서비스 영역 뱃지 ---------------------------------------------------
+
+.areaBadgeList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-2;
+  list-style: none;
+}
+
+.areaBadge {
+  padding: $space-2 $space-4;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-text-muted;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+}
+
+// --- CTA ------------------------------------------------------------------
+
+.ctaWrapper {
+  margin-top: $space-8;
+  text-align: center;
+}

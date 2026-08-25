@@ -1,0 +1,226 @@
+@use "@/styles/abstracts" as *;
+
+// --- 공통 섹션 헤더 -------------------------------------------------------
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+.sectionHeading {
+  margin-bottom: $space-5;
+  text-align: center;
+}
+
+.sectionTitle {
+  font-family: $font-kr;
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $color-text;
+}
+
+// --- 회사소개 인트로 -------------------------------------------------------
+
+.introBlock {
+  padding: $space-6;
+  margin-bottom: $space-8;
+  text-align: center;
+  background-color: $color-surface;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+.introText {
+  font-size: $text-base;
+  line-height: 1.8;
+  color: $color-text;
+}
+
+.tagline {
+  margin-top: $space-4;
+  font-family: $font-display;
+  font-size: $text-lg;
+  font-style: italic;
+  color: $color-secondary;
+}
+
+// --- C&Thoth 브랜드 스토리 --------------------------------------------------
+
+.ciSection {
+  margin-bottom: $space-8;
+}
+
+.ciGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  margin-bottom: $space-5;
+
+  @include respond(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ciCard {
+  padding: $space-6;
+  text-align: center;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.ciLetter {
+  display: block;
+  margin-bottom: $space-3;
+  font-family: $font-display;
+  font-size: $text-2xl;
+  font-style: italic;
+  color: $color-secondary;
+}
+
+.ciDesc {
+  font-size: $text-base;
+  line-height: 1.6;
+  color: $color-text;
+}
+
+.ciPhilosophy {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: $text-base;
+  line-height: 1.7;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+// --- 핵심가치 & 윤리경영 ----------------------------------------------------
+
+.valuesSection {
+  margin-bottom: $space-8;
+}
+
+.declaration {
+  max-width: 720px;
+  padding: $space-5 $space-6;
+  margin: 0 auto $space-6;
+  font-size: $text-base;
+  line-height: 1.7;
+  color: $color-text;
+  text-align: center;
+  border-left: 4px solid $color-secondary;
+  background-color: $color-surface;
+  border-radius: $radius-sm;
+}
+
+.valueGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  list-style: none;
+
+  @include respond(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.valueCard {
+  padding: $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+.valueTitle {
+  margin-bottom: $space-3;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-secondary;
+}
+
+.valueList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  list-style: none;
+}
+
+.valueItem {
+  position: relative;
+  padding-left: $space-4;
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    background-color: $color-text-muted;
+    border-radius: $radius-circle;
+  }
+}
+
+// --- 기업윤리상담센터 -------------------------------------------------------
+
+.ethicsCenter {
+  padding: $space-6;
+  margin-bottom: $space-7;
+  text-align: center;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.ethicsCenterTitle {
+  margin-bottom: $space-2;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.ethicsCenterDesc {
+  margin-bottom: $space-4;
+  font-size: $text-sm;
+  color: $color-text-muted;
+}
+
+.ethicsCenterInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.ethicsCenterRow {
+  display: flex;
+  justify-content: center;
+  gap: $space-3;
+  font-size: $text-sm;
+
+  dt {
+    font-weight: 700;
+    color: $color-text-muted;
+  }
+
+  dd {
+    color: $color-text;
+
+    a {
+      color: $color-secondary;
+    }
+  }
+}
+
+// --- CTA ------------------------------------------------------------------
+
+.ctaWrapper {
+  text-align: center;
+}

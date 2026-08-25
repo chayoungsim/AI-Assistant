@@ -1,0 +1,76 @@
+@use "@/styles/abstracts" as *;
+
+.missionSection {
+  width: 100%;
+  // Hero 하단 floatingCard가 겹쳐 들어오는 만큼(-72px) 여유 공간을 더 둔다.
+  padding: calc(#{$space-9} + 72px) 0 $space-9;
+  background-color: $color-surface;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-7;
+  align-items: center;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 $space-5;
+
+  @include respond(lg) {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-8;
+  }
+}
+
+.textBlock {
+  text-align: center;
+
+  @include respond(lg) {
+    text-align: left;
+  }
+}
+
+.headline {
+  
+  font-size: $text-3xl;
+  font-weight: 400;
+  color: $color-text;
+  line-height: 1.4;
+  margin-bottom: $space-4;
+}
+
+.accent {  
+  font-weight: 800;
+  color: $color-secondary;
+}
+
+.description {
+  font-size: $text-lg;
+  line-height: 1.7;
+  color: $color-text-muted;
+}
+
+.abstractPanel {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: $radius-xl;
+  background: $gradient-primary;
+  background-image:
+    linear-gradient(120deg, $color-primary 0%, $color-secondary 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba($color-white, 0.06) 0 2px,
+      transparent 2px 24px
+    );
+}
+
+.panelShape {
+  position: absolute;
+  right: -15%;
+  bottom: -15%;
+  width: 60%;
+  aspect-ratio: 1 / 1;
+  border-radius: $radius-circle;
+  background: radial-gradient(circle at 30% 30%, rgba($color-accent, 0.55), transparent 70%);
+}

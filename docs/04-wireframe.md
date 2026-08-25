@@ -1,105 +1,132 @@
-# 와이어프레임 및 UI 퍼블리싱 명세서 (Wireframe & Publishing Spec)
+# 와이어프레임 (Wireframe)
 
 ---
 
 ## 1. 문서 정보 (Document Information)
 
-| 항목 | 내용 |
-| :--- | :--- |
-| **문서명** | CN T HOTH Corporate Website Renewal 와이어프레임 및 UI 퍼블리싱 명세서 |
-| **프로젝트명** | 씨앤토트 통합 기업 웹사이트 리뉴얼 프로젝트 |
-| **작성일** | 2026년 7월 31일 |
-| **작성자** | AI Assistant / 프로젝트 구축팀 |
-| **문서 버전** | v1.0 (최종 확정안) |
-| **관련 문서** | [00-project-charter.md](file:///c:/AI-Assistant/docs/00-project-charter.md), [01-requirements.md](file:///c:/AI-Assistant/docs/01-requirements.md), [02-benchmark.md](file:///c:/AI-Assistant/docs/02-benchmark.md), [03-ia-sitemap.md](file:///c:/AI-Assistant/docs/03-ia-sitemap.md) |
-| **소스 코드** | [project/index.html](file:///c:/AI-Assistant/project/index.html), [project/css/style.css](file:///c:/AI-Assistant/project/css/style.css), [project/js/main.js](file:///c:/AI-Assistant/project/js/main.js) |
+| 항목           | 내용                                                                                                                 |
+| :------------- | :------------------------------------------------------------------------------------------------------------------- |
+| **문서명**     | CN T HOTH Corporate Website Renewal 와이어프레임                                                                     |
+| **프로젝트명** | 씨앤토트 통합 기업 웹사이트 리뉴얼 프로젝트                                                                          |
+| **작성일**     | 2026년 7월 31일                                                                                                      |
+| **작성자**     | AI Assistant / 프로젝트 구축팀                                                                                       |
+| **문서 버전**  | v1.0                                                                                                                 |
+| **관련 문서**  | [02-benchmark.md](02-benchmark.md), [03-ia-sitemap.md](03-ia-sitemap.md), [05-design-system.md](05-design-system.md) |
 
 ---
 
-## 2. 디자인 시스템 규격 (Design System Standards)
+## 2. 와이어프레임 개요 (Overview)
 
-### 2.1 컬러 팔레트 (Color Palette)
-* **Primary Brand Color**: `#0A192F` (Deep Navy - 신뢰성, 무게감, 엔터프라이즈 이미지)
-* **Secondary Brand Color**: `#0066FF` (Vibrant Electric Blue - 기술력, 혁신, 에너제틱)
-* **Accent Color**: `#00F0FF` (Cyan Glow - 하이라이트 & 호버 포인트)
-* **Background Light**: `#F8FAFC` (Clean Gray - 서브 배경)
-* **Background Card**: `#FFFFFF` (Pure White - 카드 및 컨테이너)
-* **Text Main**: `#0F172A` (Slate 900 - 본문 및 제목)
-* **Text Muted**: `#64748B` (Slate 500 - 보조 설명)
-* **Border Color**: `#E2E8F0` (Slate 200 - 구분선 및 테이블 테두리)
+본 와이어프레임은 `05-design-system.md` 문서에 정의된 디자인 시스템과 `03-ia-sitemap.md`의 정보 구조를 기반으로 주요 페이지의 레이아웃과 핵심 컴포넌트 배치를 정의합니다.
 
-### 2.2 타이포그래피 (Typography)
-* **국문 폰트**: `Noto Sans KR`, sans-serif
-* **영문/숫자 폰트**: `Montserrat`, sans-serif
-* **Scale**:
-  * Heading 1 (Hero): `2.75rem` (44px) / Bold 700 / Line-height 1.2
-  * Heading 2 (Section Title): `2.0rem` (32px) / Bold 700 / Line-height 1.3
-  * Heading 3 (Card Title): `1.35rem` (21px) / Semi-bold 600 / Line-height 1.4
-  * Body Large: `1.125rem` (18px) / Regular 400 / Line-height 1.6
-  * Body Base: `1.0rem` (16px) / Regular 400 / Line-height 1.6
-  * Body Small: `0.875rem` (14px) / Regular 400 / Line-height 1.5
-
-### 2.3 레이아웃 브레이크포인트 (Responsive Breakpoints)
-* **Desktop Large**: `1440px+` (Max Container 1280px)
-* **Desktop**: `1200px` ~ `1439px`
-* **Tablet**: `768px` ~ `1199px`
-* **Mobile**: `~ 767px`
+- **디자인 원칙 적용**: 신뢰성(Deep Navy), 기술력(Vibrant Blue), 명료성(여백, 카드 UI)을 시각적으로 배치합니다.
+- **컴포넌트 기반 설계**: 모든 UI 요소는 디자인 시스템에 정의된 버튼, 카드, 폼 등의 공통 컴포넌트를 재사용합니다.
+- **반응형 구조**: Desktop, Tablet, Mobile 해상도에 대응하는 반응형 레이아웃을 기준으로 설계합니다.
 
 ---
 
-## 3. 와이어프레임 구조 (Wireframe Layout)
+## 3. 전역 요소 (Global Elements)
 
-### 3.1 메인 레이아웃 와이어프레임 구조
+모든 페이지에 공통으로 적용되는 헤더, 푸터 등의 요소입니다.
 
-```
-+------------------------------------------------------------------------+
-| [GNB Header]                                                           |
-| (LOGO: 씨앤토트)  [회사소개] [IT인프라&유지보수] [IT아웃소싱] [솔루션&파트너] [채용]   [견적및문의 (CTA)] |
-+------------------------------------------------------------------------+
-| [Hero Section]                                                         |
-|  - Head Title: "고객사의 IT 인프라 및 아웃소싱 환경에 대한 통합 서비스를 제공합니다" |
-|  - Sub Title: 하드웨어 구축 / 24*365 데이터센터 운영 / 연간 유지보수 / 컨설팅  |
-|  - [견적 및 문의하기 (Primary)]   [회사소개 보기 (Outline)]             |
-|  - Key Metrics Badge: 24*365 관제 | SK그룹사 레퍼런스 | 100+ 파트너     |
-+------------------------------------------------------------------------+
-| [Core Services Section (4대 핵심 사업)]                                 |
-|  +----------------+ +----------------+ +----------------+ +----------------+ |
-|  | IT 인프라 구축  | | 시스템 유지보수  | | IT 아웃소싱    | | 솔루션 & 파트너 | |
-|  | H/W & S/W 최적화| | HA고가용성/성능 | | 24*365 데이터센터| | NetApp/Oracle | |
-|  +----------------+ +----------------+ +----------------+ +----------------+ |
-+------------------------------------------------------------------------+
-| [Company Trust & Reference (회사소개 및 레퍼런스)]                       |
-|  - SK C&C, SK하이닉스, SKT, SK이노베이션, KISTI, SK증권 고객사 로고 그리드  |
-|  - 국내 최대 프로젝트 레퍼런스 및 기술 인증 마크 (MS Gold, NetApp Partner) |
-+------------------------------------------------------------------------+
-| [Sub-top & View Content (동적 페이지 스위처)]                           |
-|  - Sub-top Banner: 선택된 1차 메뉴 배너 + Breadcrumbs                   |
-|  - Sub-tab UI: 2차 메뉴 탭 (클릭 시 세부 콘텐트 매끄럽게 전환)            |
-|  - Main Content Area: 상세 명세 및 카드/테이블/폼 UI                     |
-+------------------------------------------------------------------------+
-| [Quick Contact Banner (하단 상담 신청)]                                 |
-|  "씨앤토트의 전문 엔지니어와 함께 최적의 인프라 환경을 구축하세요."       |
-|  [온라인 견적 신청하기]                                                 |
-+------------------------------------------------------------------------+
-| [Footer]                                                               |
-|  상호명: 씨앤토트㈜ | 대표: 최병도 | 주소: 서울특별시 서초구 방배천로 91 구산타워 5층  |
-|  [서비스 이용약관] | [개인정보 처리방침]                                 |
-|  COPYRIGHT© 씨앤토트(주) ALL RIGHTS RESERVED.                          |
-+------------------------------------------------------------------------+
-```
+### 3.1 헤더 (Header)
+
+- **레이아웃**: `로고(좌)` - `GNB(중앙)` - `CTA 버튼(우)`
+- **동작**: 스크롤 시 상단에 고정되는 **Sticky Header**
+- **배경색**: `--color-primary` (Deep Navy)
+- **GNB 메뉴**:
+  - 회사소개
+  - IT 인프라 & 유지보수
+  - IT 아웃소싱
+  - 솔루션 & 파트너
+  - 채용안내
+  - 견적 및 문의
+- **CTA 버튼**:
+  - **종류**: Primary Button
+  - **텍스트**: "견적 및 문의"
+  - **동작**: 클릭 시 '견적 및 문의' 페이지로 이동
+- **모바일**: 햄버거 메뉴 아이콘으로 전환, 클릭 시 전체 메뉴 패널 노출
+
+### 3.2 푸터 (Footer)
+
+- **레이아웃**: `회사 정보 및 약관` - `패밀리 사이트` - `Copyright`
+- **배경색**: `--color-primary` 또는 어두운 계열의 Gray
+- **내용**:
+  - 회사명, 주소, 대표자, 사업자등록번호
+  - 이용약관, **개인정보처리방침** 링크
+  - 패밀리 사이트 드롭다운
+  - Copyright © CN T HOTH. All Rights Reserved.
 
 ---
 
-## 4. UI 퍼블리싱 구조 및 파일 명세 (Publishing Structure)
+## 4. 주요 페이지 와이어프레임 (Key Page Wireframes)
 
- 퍼블리싱 소스 코드는 `project/` 디렉터리 내에 독립적으로 구성되어 웹 브라우저에서 바로 실행 및 데모가 가능합니다.
+### 4.1 메인 페이지 (`/`)
 
+**[1] Hero Section**
 
+- **배경**: 신뢰감을 주는 IT 인프라/데이터센터 고품질 이미지 또는 추상적인 3D 그래픽 비주얼
+- **콘텐츠**:
+  - **헤드라인 (H1)**: "대한민국 IT 인프라의 심장을 책임집니다" 등 핵심 가치를 담은 문구
+  - **서브 텍스트**: 씨앤토트의 전문성을 간결하게 설명하는 1~2줄 문장
+  - **CTA 버튼**: `Primary Button` ("서비스 둘러보기" 또는 "자세히 보기")
 
----
+**[2] 핵심 서비스 소개 (Core Services)**
 
-## 5. 퍼블리싱 검증 결과 (Verification Results)
+- **레이아웃**: 3단 또는 4단 그리드
+- **컴포넌트**: 각 서비스를 `Card` 컴포넌트로 표현
+  - **카드 내용**: 아이콘 + 서비스명(IT 인프라, IT 아웃소싱 등) + 간략한 설명
+  - **동작**: 클릭 시 각 서비스 상세 페이지로 이동
 
-1. **디자인 퀄리티**: 딥 네이비 & 블루 그라디언트, 깔끔한 카드 컴포넌트, 인터랙티브 탭 UI 구현 완료.
-2. **반응형 테스트**: Desktop, Tablet, Mobile 3대 규격 대응 완료.
-3. **인터랙션**: Sub-tab 메뉴 전환, 견적 문의 모달, 약관 모달 팝업 정상 작동.
+**[3] 주요 고객사 (Key Clients / Reference)**
+
+- **레이아웃**: "우리의 기술력을 신뢰하는 고객사"와 같은 섹션 타이틀(H2) 아래 로고 그리드 배치
+- **콘텐츠**: SK C&C, SK 하이닉스, KISTI 등 주요 고객사 로고 이미지
+
+**[4] 문의 유도 배너 (CTA Banner)**
+
+- **레이아웃**: 페이지 하단, Full-width 배너
+- **콘텐츠**: "IT 전문가의 도움이 필요하신가요?" 문구 + `Primary Button`("지금 바로 문의하기"). 배경에 은은한 그라디언트 적용.
+
+### 4.2 서비스 상세 페이지 (e.g., `/services/infrastructure`)
+
+**[1] Sub-top (페이지 타이틀 영역)**
+
+- **콘텐츠**:
+  - **페이지 제목 (H1)**: IT 인프라 & 유지보수
+  - **Breadcrumb**: Home > IT 인프라 & 유지보수
+
+**[2] 서브 내비게이션 (Sub Navigation)**
+
+- **레이아웃**: 본문 상단에 탭(Tab) 형태로 배치
+- **컴포넌트**: `Tab` 컴포넌트
+  - **탭 메뉴**: IT 인프라 구축, HW/SW 유지보수, 데이터센터 이전 등 2차 메뉴
+
+**[3] 서비스 상세 콘텐츠**
+
+- **레이아웃**: 좌/우 2단 또는 1단 콘텐츠 블록 반복
+  - (좌) 서비스 설명 텍스트, (우) 관련 이미지/도식
+- **컴포넌트**:
+  - 서비스 프로세스, 기대효과 등은 아이콘과 텍스트가 결합된 `Feature List` 컴포넌트 활용
+  - 기술 스펙, 지원 장비 등은 `Table` 컴포넌트 활용 (모바일에서는 가로 스크롤 지원)
+
+**[4] 문의 유도 (CTA)**
+
+- **컴포넌트**: 페이지 하단에 `문의 유도 배너` 공통 컴포넌트 재사용
+
+### 4.3 견적 및 문의 페이지 (`/contact`)
+
+**[1] 페이지 타이틀 (H1)**: 견적 및 문의
+
+**[2] 문의 폼 (Inquiry Form)**
+
+- **레이아웃**: 1단 또는 2단 폼 레이아웃
+- **컴포넌트**: `Form Controls` (Input, Select, Textarea, Checkbox)
+  - **문의 유형\***: `Select` (IT 인프라, 아웃소싱, 솔루션, 채용, 기타)
+  - **회사명\***: `Input`
+  - **담당자명\***: `Input`
+  - **연락처\***: `Input`
+  - **이메일\***: `Input`
+  - **문의 내용\***: `Textarea`
+  - **개인정보 수집 및 이용 동의\***: `Checkbox` + 약관 보기 링크
+- **CTA 버튼**: `Primary Button` ("문의 접수하기")

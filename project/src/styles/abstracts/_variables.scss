@@ -1,5 +1,6 @@
  /* primitive */
 // design-system.md 기준 (CN T HOTH Corporate Website Renewal, docs/05-design-system.md)
+@use "sass:color";
 
 // 1. Colors
 // ==========================================================================
@@ -39,6 +40,7 @@ $color-gray-900: #111111;
 $color-background: $color-bg;
 $color-link: $color-secondary;
 $color-border-light: $color-gray-100;
+$color-border-hover: color.adjust($color-border, $lightness: -5%); // border hover/focus 상태 (기존 darken($color-border, 5%) 대체)
 
 // Gradients
 $gradient-primary: linear-gradient(135deg, #{$color-primary} 0%, #{$color-secondary} 100%);
@@ -46,9 +48,14 @@ $gradient-accent: linear-gradient(90deg, #{$color-secondary} 0%, #{$color-accent
 
 // 2. Fonts
 // ==========================================================================
-$font-family-kr: 'Noto Sans KR', sans-serif;
+// 2.1. 폰트 패밀리
+$font-kr: "Pretendard", "Noto Sans KR", sans-serif;
+$font-en: "Montserrat", sans-serif;
+
+$font-family-kr: 'Pretendard', 'Noto Sans KR', sans-serif;
 $font-family-en: 'Montserrat', sans-serif;
-$font-family-sans: 'Noto Sans KR', 'Montserrat', sans-serif;
+$font-family-sans: 'Pretendard', 'Noto Sans KR', 'Montserrat', sans-serif;
+$font-display: 'Playfair Display', serif; // 히어로/섹션 타이틀 이탤릭 악센트 전용
 $font-weight-normal: 400;
 $font-weight-medium: 500;
 $font-weight-bold: 700;
@@ -66,6 +73,15 @@ $text-3xl: 4.4rem; // 44px
 // 4. Spacing
 // ==========================================================================
 $spacing-base: 1rem; // 10px
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 48px;
+$space-8: 64px;
+$space-9: 96px;
 
 // 5. Layout
 // ==========================================================================

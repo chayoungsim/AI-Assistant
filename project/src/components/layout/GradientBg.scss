@@ -1,0 +1,142 @@
+:root {
+    --circle-size: 100vw;
+}
+.gradient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: #fff;
+    .gradients-wrapper {
+        position: relative;
+        width: 100vw;
+        height: 400vh;
+        height: 400lvh;
+        padding-top: 20vh;
+        padding-top: 20lvh;
+    }
+    .gradients-container {
+        width: 100vw;
+        height: 380vh;
+        height: 380lvh;
+        position: relative;
+    }
+}
+@media (min-width: 2561px) and (min-resolution:2dppx) {
+    .gradient-bg .gradients-container {
+        filter:none
+    }
+}
+
+.gradient-bg svg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0
+}
+
+.gradient-bg .g {
+    position: absolute;
+    width: var(--circle-size);
+    height: calc(var(--circle-size) * .6);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden
+}
+
+.gradient-bg .g[data-pos="1"] {
+    top: calc(30% - var(--circle-size)/ 2);
+    left: calc(68% - var(--circle-size)/ 2)
+}
+
+.gradient-bg .g[data-pos="2"] {
+    top: calc(50% - var(--circle-size)/ 2);
+    left: calc(24% - var(--circle-size)/ 2)
+}
+
+.gradient-bg .g[data-pos="3"] {
+    top: calc(70% - var(--circle-size)/ 2);
+    left: calc(74% - var(--circle-size)/ 2)
+}
+
+.gradient-bg .g[data-pos="4"] {
+    top: calc(95% - var(--circle-size)/ 2);
+    left: calc(28% - var(--circle-size)/ 2)
+}
+
+.gradient-bg .g[data-pos="5"] {
+    top: calc(100% - var(--circle-size)/ 2);
+    left: calc(70% - var(--circle-size)/ 2)
+}
+
+.gradient-bg .g1 {
+    background: radial-gradient(circle at center,rgba(var(--color1),.35) 0,rgba(var(--color1),0) 50%) no-repeat;
+    transform-origin: center center;
+    animation: moveVertical 30s ease infinite;
+    opacity: .8
+}
+
+.gradient-bg .g2 {
+    background: radial-gradient(circle at center,rgba(var(--color2),.35) 0,rgba(var(--color2),0) 50%) no-repeat;
+    transform-origin: calc(50% - 400px);
+    animation: moveInCircle 20s reverse infinite;
+    opacity: .8
+}
+
+.gradient-bg .g3 {
+    background: radial-gradient(circle at center,rgba(var(--color3),.35) 0,rgba(var(--color3),0) 50%) no-repeat;
+    transform-origin: calc(50% + 400px);
+    animation: moveInCircle 40s linear infinite;
+    opacity: .8
+}
+
+.gradient-bg .g4 {
+    background: radial-gradient(circle at center,rgba(var(--color4),.35) 0,rgba(var(--color4),0) 50%) no-repeat;
+    transform-origin: calc(50% - 200px);
+    animation: moveHorizontal 40s ease infinite;
+    opacity: .8
+}
+
+.gradient-bg .g5 {
+    background: radial-gradient(circle at center,rgba(var(--color5),.35) 0,rgba(var(--color5),0) 50%) no-repeat;
+    transform-origin: calc(50% - 800px) calc(50% + 200px);
+    animation: moveInCircle 20s ease infinite;
+    opacity: .8
+}
+
+.gradient-bg .interactive {
+    background: radial-gradient(circle at center,rgba(var(--color-interactive),.25) 0,rgba(var(--color-interactive),0) 50%) no-repeat;
+    width: 100%;
+    height: 100%;
+    top: -50%;
+    left: -50%;
+    opacity: .6;
+    transition: transform 2s ease-out;
+    will-change: transform;
+    display: none
+}
+
+@media (hover: none) {
+    .gradient-bg .interactive {
+        display:none
+    }
+}
+
+
+@keyframes moveVertical {
+    0% {
+        transform: translate3d(-12%,0,0)
+    }
+
+    50% {
+        transform: translate3d(12%,0,0)
+    }
+
+    100% {
+        transform: translate3d(12%,0,0)
+    }
+}

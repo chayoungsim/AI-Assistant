@@ -1,0 +1,75 @@
+@use "@/styles/abstracts" as *;
+
+.quickButton {
+  position: fixed;
+  right: $space-5;
+  bottom: $space-5;
+  z-index: z(sticky);
+  display: inline-flex;
+  align-items: center;
+  padding: $space-4 $space-6;
+  border-radius: 999px;
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  font-size: $text-base;
+  font-weight: $font-weight-bold;
+  white-space: nowrap;
+  box-shadow: $shadow-hover;
+  transition:
+    padding 0.35s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-secondary-hover);
+    color: var(--color-white);
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(0, 102, 255, 0.28);
+  }
+
+  @include respond("md") {
+    right: $space-7;
+    bottom: $space-7;
+  }
+
+  // 스크롤 200px 이후: 텍스트를 접고 아이콘 원형 버튼으로 축소합니다.
+  &.is-compact {
+    padding: $space-4;
+
+    // 원형 상태에서 hover 시 다시 펼쳐지며 텍스트를 보여줍니다.
+    &:hover {
+      padding: $space-4 $space-6;
+
+      .label {
+        max-width: 10rem;
+        margin-left: $space-2;
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.label {
+  display: inline-block;
+  max-width: 10rem;
+  margin-left: $space-2;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 1;
+  transition:
+    max-width 0.35s ease,
+    margin-left 0.35s ease,
+    opacity 0.2s ease;
+}
+
+.is-compact .label {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+}

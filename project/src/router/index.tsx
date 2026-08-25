@@ -38,35 +38,35 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage />, handle: { hasVisual: true } }, // CNT-PG-100
 
       { path: 'about', element: <Navigate to="/about/overview" replace /> },
-      { path: 'about/overview', element: <OverviewPage /> }, // CNT-PG-210
-      { path: 'about/history', element: <HistoryPage /> }, // CNT-PG-220
-      { path: 'about/references', element: <ReferencesPage /> }, // CNT-PG-230
-      { path: 'about/partnerships', element: <PartnershipsPage /> }, // CNT-PG-240
-      { path: 'about/location', element: <LocationPage /> }, // CNT-PG-250
+      { path: 'about/overview', element: <OverviewPage /> ,handle: { hasVisual: true }}, // CNT-PG-210
+      { path: 'about/history', element: <HistoryPage /> ,handle: { hasVisual: true }}, // CNT-PG-220
+      { path: 'about/references', element: <ReferencesPage /> ,handle: { hasVisual: true }}, // CNT-PG-230
+      { path: 'about/partnerships', element: <PartnershipsPage /> ,handle: { hasVisual: true }}, // CNT-PG-240
+      { path: 'about/location', element: <LocationPage /> ,handle: { hasVisual: true }}, // CNT-PG-250
 
       { path: 'infra', element: <Navigate to="/infra/construction" replace /> },
-      { path: 'infra/construction', element: <ConstructionPage /> }, // CNT-PG-310
-      { path: 'infra/maintenance', element: <MaintenancePage /> }, // CNT-PG-320
-      { path: 'infra/consulting', element: <ConsultingPage /> }, // CNT-PG-330
+      { path: 'infra/construction', element: <ConstructionPage /> ,handle: { hasVisual: true }}, // CNT-PG-310
+      { path: 'infra/maintenance', element: <MaintenancePage /> ,handle: { hasVisual: true }}, // CNT-PG-320
+      { path: 'infra/consulting', element: <ConsultingPage /> ,handle: { hasVisual: true }}, // CNT-PG-330
 
       { path: 'outsourcing', element: <Navigate to="/outsourcing/infra" replace /> },
-      { path: 'outsourcing/infra', element: <OutsourcingInfraServicePage /> }, // CNT-PG-410
-      { path: 'outsourcing/app', element: <AppServicePage /> }, // CNT-PG-420
+      { path: 'outsourcing/infra', element: <OutsourcingInfraServicePage /> ,handle: { hasVisual: true }}, // CNT-PG-410
+      { path: 'outsourcing/app', element: <AppServicePage /> ,handle: { hasVisual: true }}, // CNT-PG-420
 
       { path: 'solutions', element: <Navigate to="/solutions/monitoring" replace /> },
-      { path: 'solutions/monitoring', element: <MonitoringPage /> }, // CNT-PG-510
-      { path: 'solutions/backup-special', element: <BackupSpecialPage /> }, // CNT-PG-520
-      { path: 'solutions/hardware-cloud', element: <HardwareCloudPage /> }, // CNT-PG-530
+      { path: 'solutions/monitoring', element: <MonitoringPage /> ,handle: { hasVisual: true }}, // CNT-PG-510
+      { path: 'solutions/backup-special', element: <BackupSpecialPage /> ,handle: { hasVisual: true }}, // CNT-PG-520
+      { path: 'solutions/hardware-cloud', element: <HardwareCloudPage /> ,handle: { hasVisual: true }}, // CNT-PG-530
 
       { path: 'careers', element: <Navigate to="/careers/culture" replace /> },
-      { path: 'careers/culture', element: <CulturePage /> }, // CNT-PG-610
-      { path: 'careers/jobs', element: <JobsPage /> }, // CNT-PG-620
+      { path: 'careers/culture', element: <CulturePage /> ,handle: { hasVisual: true }}, // CNT-PG-610
+      { path: 'careers/jobs', element: <JobsPage /> ,handle: { hasVisual: true }}, // CNT-PG-620
 
       { path: 'contact', element: <Navigate to="/contact/inquiry" replace /> },
-      { path: 'contact/inquiry', element: <InquiryPage /> }, // CNT-PG-710
+      { path: 'contact/inquiry', element: <InquiryPage /> ,handle: { hasVisual: true }}, // CNT-PG-710
 
-      { path: 'terms', element: <TermsPage /> }, // CNT-PG-720
-      { path: 'privacy', element: <PrivacyPage /> }, // CNT-PG-730
+      { path: 'terms', element: <TermsPage /> ,handle: { hasVisual: true }}, // CNT-PG-720
+      { path: 'privacy', element: <PrivacyPage /> ,handle: { hasVisual: true }}, // CNT-PG-730
 
       { path: '*', element: <NotFoundPage /> },
     ],

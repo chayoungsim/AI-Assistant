@@ -1,0 +1,122 @@
+@use "@/styles/abstracts" as *;
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-3;
+  margin-bottom: $space-7;
+}
+
+.filterButton {
+  padding: $space-2 $space-5;
+  font-family: $font-kr;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-text-muted;
+  cursor: pointer;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    color: $color-text;
+    border-color: $color-border-hover;
+  }
+
+  &[aria-pressed="true"] {
+    color: $color-surface;
+    background-color: $color-secondary;
+    border-color: $color-secondary;
+  }
+}
+
+.referenceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  margin-bottom: $space-8;
+  list-style: none;
+
+  @include respond(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.referenceCard {
+  display: flex;
+  flex-direction: column;
+  padding: $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+.referenceBadge {
+  align-self: flex-start;
+  padding: $space-1 $space-3;
+  margin-bottom: $space-3;
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $color-secondary;
+  background-color: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+}
+
+.referenceLogoBox {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  margin-bottom: $space-3;
+}
+
+.referenceLogo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.referenceClient {
+  margin-bottom: $space-2;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.referenceSummary {
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text-muted;
+}
+
+.ctaWrapper {
+  text-align: center;
+}

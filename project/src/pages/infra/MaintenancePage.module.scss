@@ -1,0 +1,148 @@
+@use "@/styles/abstracts" as *;
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+.section {
+  margin-bottom: $space-9;
+
+  &:last-of-type {
+    margin-bottom: $space-7;
+  }
+}
+
+.sectionHeading {
+  margin-bottom: $space-6;
+  text-align: center;
+}
+
+.sectionTitle {
+  margin-top: $space-1;
+  font-family: $font-kr;
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $color-text;
+}
+
+// --- 서비스 카드 --------------------------------------------------------------
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  list-style: none;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.serviceCard {
+  padding: $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+.serviceTitle {
+  margin-bottom: $space-3;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-secondary;
+}
+
+.serviceDesc {
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text-muted;
+}
+
+// --- 비교 매트릭스 ------------------------------------------------------------
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.compareTable {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  th,
+  td {
+    padding: $space-4;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid $color-border;
+  }
+
+  thead th {
+    font-family: $font-en;
+    font-size: $text-xs;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $color-surface;
+    background-color: $color-primary;
+  }
+
+  tbody th {
+    width: 168px;
+    font-size: $text-base;
+    font-weight: 700;
+    color: $color-secondary;
+    background-color: $color-bg;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.featureList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  list-style: none;
+}
+
+.featureBadge {
+  padding: $space-1 $space-3;
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $color-text;
+  background-color: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+}
+
+// --- CTA ------------------------------------------------------------------
+
+.ctaWrapper {
+  text-align: center;
+}

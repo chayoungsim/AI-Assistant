@@ -1,0 +1,267 @@
+@use "@/styles/abstracts" as *;
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+.section {
+  margin-bottom: $space-9;
+}
+
+.sectionHeading {
+  margin-bottom: $space-6;
+  text-align: center;
+}
+
+.sectionTitle {
+  margin-top: $space-1;
+  font-family: $font-kr;
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $color-text;
+}
+
+// --- Phummy 플랜 카드 ----------------------------------------------------------
+
+.planGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  margin-bottom: $space-7;
+  list-style: none;
+
+  @include respond(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.planCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: $space-6;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+.recommendedBadge {
+  position: absolute;
+  top: -12px;
+  right: $space-5;
+  padding: $space-1 $space-3;
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $color-surface;
+  background-color: $color-secondary;
+  border-radius: $radius-lg;
+}
+
+.planName {
+  margin-bottom: $space-1;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.planCapacity {
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-xl;
+  font-weight: 800;
+  color: $color-secondary;
+}
+
+.planDesc {
+  margin-bottom: $space-4;
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text-muted;
+}
+
+.diagramWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: $space-3;
+  margin-bottom: $space-4;
+  background-color: $color-bg;
+  border-radius: $radius-sm;
+}
+
+.diagramImg {
+  width: 100%;
+  height: auto;
+}
+
+.planFeatureList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-top: auto;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: $space-4;
+    font-size: $text-xs;
+    line-height: 1.6;
+    color: $color-text;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.6em;
+      left: 0;
+      width: 4px;
+      height: 4px;
+      background-color: $color-text-muted;
+      border-radius: $radius-circle;
+    }
+  }
+}
+
+// --- 특장점 -----------------------------------------------------------------
+
+.strengthHeading {
+  margin-bottom: $space-6;
+  text-align: center;
+}
+
+.strengthList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  list-style: none;
+
+  @include respond(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.strengthCard {
+  padding: $space-6;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+.strengthTitle {
+  margin-bottom: $space-4;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.strengthAccent {
+  color: $color-secondary;
+}
+
+.strengthImageWrapper {
+  margin-bottom: $space-4;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+  }
+}
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: $space-4;
+    font-size: $text-sm;
+    line-height: 1.6;
+    color: $color-text;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.6em;
+      left: 0;
+      width: 4px;
+      height: 4px;
+      background-color: $color-secondary;
+      border-radius: $radius-circle;
+    }
+  }
+}
+
+// --- 두산 비파괴검사 (D-Vision 배너) --------------------------------------------
+
+.doosanBanner {
+  padding: $space-8 $space-6;
+  text-align: center;
+  background: $gradient-primary;
+  border-radius: $radius-lg;
+}
+
+.doosanEyebrow {
+  margin-bottom: $space-3;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-accent;
+}
+
+.doosanTitle {
+  margin-bottom: $space-5;
+  font-family: $font-kr;
+  font-size: $text-xl;
+  font-weight: 700;
+  line-height: 1.5;
+  color: $color-surface;
+}
+
+.doosanSubtitle {
+  font-size: $text-base;
+  font-weight: 400;
+  color: rgba($color-surface, 0.8);
+}
+
+.doosanPdfLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-6;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-primary;
+  text-decoration: none;
+  background-color: $color-surface;
+  border-radius: $radius-lg;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+// --- CTA ------------------------------------------------------------------
+
+.ctaWrapper {
+  text-align: center;
+}

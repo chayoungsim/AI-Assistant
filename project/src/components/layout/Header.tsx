@@ -10,6 +10,12 @@ const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled])'
 const CLOSE_DELAY = 200
 // docs/05-design-system.md 4.1 레이아웃 브레이크포인트 기준 (Desktop: 1200px~)
 const DESKTOP_QUERY = '(min-width: 1200px)'
+// docs/01-requirements.md 9장 · 견적 및 문의는 GNB 드롭다운이 아닌 우상단 고정 버튼으로 분리 노출
+const CONTACT_PATH = '/contact/inquiry'
+// container(#container) 영역이 헤더와 겹치지 않는 지점을 지난 뒤부터만 아래로 스크롤 시 헤더를 숨깁니다.
+const HIDE_SCROLL_THRESHOLD = 200
+const GNB_ITEMS = NAVIGATION.filter((item) => item.path !== CONTACT_PATH)
+const CONTACT_ITEM = NAVIGATION.find((item) => item.path === CONTACT_PATH)
 
 // 라우트의 handle.hasVisual — 헤더 아래에 히어로 비주얼(어두운 배경 영상/이미지)이 있는
 // 페이지인 경우 true로 선언하면 헤더가 흰색 텍스트 모드로 표시됩니다. (예: router/index.tsx의 HomePage)
@@ -100,7 +106,7 @@ export default function Header() {
       rafRef.current = window.requestAnimationFrame(() => {
         const currentY = window.scrollY
         setIsFixed(currentY > 0)
-        setIsHide(currentY > lastScrollYRef.current && currentY > 0)
+        setIsHide(currentY > lastScrollYRef.current && currentY > HIDE_SCROLL_THRESHOLD)
         lastScrollYRef.current = currentY
         rafRef.current = undefined
       })
@@ -124,7 +130,7 @@ export default function Header() {
     >
       <div className={styles.headerNav} onKeyDown={handleMenuKeyDown}>
         <Link to="/" className={styles.logo}>
-          CN T HOTH
+          <span className="blind">CN T HOTH</span>
         </Link>
 
         {isDesktop && (
@@ -136,7 +142,7 @@ export default function Header() {
               onFocus={handleGnbFocus}
               onBlur={handleMouseLeave}
             >
-              {NAVIGATION.map((item) => (
+              {GNB_ITEMS.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path}>{item.label}</Link>
                   {item.children && (
@@ -155,6 +161,11 @@ export default function Header() {
         )}
 
         <div className={styles.headerSide} ref={toggleWrapRef}>
+          {isDesktop && CONTACT_ITEM && (
+            <Link to={CONTACT_ITEM.path} className={styles.contactButton}>
+              {CONTACT_ITEM.label}
+            </Link>
+          )}
           <MenuToggle variant="spin" isOpen={isMenuOpen} onToggle={() => setIsMenuOpen((prev) => !prev)} />
         </div>
 

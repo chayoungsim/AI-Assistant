@@ -1,0 +1,25 @@
+참고 : https://www.samsunghospital.com/en/
+
+✅ Transparent Header
+✅ Sticky Header
+✅ Scroll Hide / Show
+✅ Mega Menu
+✅ Hover Animation
+✅ Active Indicator
+✅ Search Overlay
+✅ Mobile Fullscreen Menu
+✅ GSAP Animation
+✅ Lenis
+✅ 반응형
+✅ 웹접근성
+✅ ES Module
+✅ SCSS Architecture
+
+
+ HTML5 시맨틱 태그 구조화
+• Schema.org 마크업 적용 (Organization, FAQ, Product)
+
+
+area-variable,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI","Malgun Gothic","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol",Arial,sans-serif
+
+이 디자인 시스템 초안을 기반으로 c:\AI-Assistant\docs\05-design-system.md 문서를 업데이트하고, 실제 컴포넌트 개발 시 SCSS 변수와 믹스인을 적극 활용하여 일관성 있고 유지보수가 용이한 코드를 작성하는 것을 권장합니다.

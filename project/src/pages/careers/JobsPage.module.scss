@@ -1,0 +1,176 @@
+@use "sass:color";
+@use "@/styles/abstracts" as *;
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+.roleBadgeList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-2;
+  list-style: none;
+}
+
+.roleBadge {
+  padding: $space-1 $space-4;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-secondary;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.notice {
+  padding: $space-3 $space-4;
+  margin-bottom: $space-6;
+  font-size: $text-xs;
+  color: $color-text-muted;
+  text-align: center;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+}
+
+// --- Job List / Accordion --------------------------------------------------
+
+.jobList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-bottom: $space-7;
+  list-style: none;
+}
+
+.jobItem {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.jobHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: $space-5;
+  text-align: left;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+
+  &:hover {
+    background-color: $color-bg;
+  }
+}
+
+.jobTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.jobTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.jobMeta {
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.jobToggleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-left: $space-4;
+  color: $color-secondary;
+  background-color: $color-bg;
+  border-radius: $radius-circle;
+}
+
+.jobPanel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: 0 $space-5 $space-5;
+  border-top: 1px solid $color-border;
+}
+
+.jobDetailRow {
+  padding-top: $space-4;
+}
+
+.jobDetailLabel {
+  margin-bottom: $space-2;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-secondary;
+}
+
+.jobDetailList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: $space-4;
+    font-size: $text-sm;
+    line-height: 1.6;
+    color: $color-text;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.6em;
+      left: 0;
+      width: 4px;
+      height: 4px;
+      background-color: $color-text-muted;
+      border-radius: $radius-circle;
+    }
+  }
+}
+
+.jobDetailText {
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text;
+}
+
+.applyLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-3 $space-5;
+  margin-top: $space-2;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-surface;
+  text-align: center;
+  text-decoration: none;
+  background-color: $color-secondary;
+  border-radius: $radius-sm;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    text-decoration: none;
+    background-color: color.adjust($color-secondary, $lightness: -5%);
+  }
+}

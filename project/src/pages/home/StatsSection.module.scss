@@ -1,0 +1,63 @@
+@use "@/styles/abstracts" as *;
+
+.statsSection {
+  position: relative;
+  z-index: 2; // Hero 영상 위로 카드가 겹쳐 보이도록 (Hero는 z-index:1)
+  margin-top: -72px; // Hero 하단과 카드 절반이 겹치는 플로팅 효과
+}
+
+.floatingCard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-5;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: $space-6 $space-5;
+  background-color: $color-surface;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-hover;
+}
+
+.floatingStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-1;
+
+  & + & {
+    border-left: 1px solid $color-border;
+  }
+}
+
+.floatingValue {
+  font-family: $font-en;
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $color-secondary;
+}
+
+.floatingLabel {
+  font-size: $text-sm;
+  color: $color-text-muted;
+}
+
+// 반응형: 모바일에서 플로팅 카드 조정
+@media (max-width: 767px) {
+  .statsSection {
+    margin-top: -48px;
+  }
+
+  .floatingCard {
+    grid-template-columns: 1fr;
+    gap: $space-3;
+    margin-left: $space-5;
+    margin-right: $space-5;
+  }
+
+  .floatingStat + .floatingStat {
+    border-left: none;
+    border-top: 1px solid $color-border;
+    padding-top: $space-3;
+  }
+}

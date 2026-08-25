@@ -1,0 +1,156 @@
+@use "@/styles/abstracts" as *;
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+// --- 3대 영역 카드 ------------------------------------------------------------
+
+.areaGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  margin-bottom: $space-9;
+  list-style: none;
+
+  @include respond(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.areaCard {
+  display: flex;
+  flex-direction: column;
+  padding: $space-6;
+  text-align: center;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+.areaIcon {
+  margin: 0 auto $space-4;
+}
+
+.areaTitle {
+  margin-bottom: $space-3;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.areaDesc {
+  margin-bottom: $space-4;
+  font-size: $text-sm;
+  line-height: 1.7;
+  color: $color-text-muted;
+}
+
+.clientList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-2;
+  margin-top: auto;
+  list-style: none;
+}
+
+.clientBadge {
+  padding: $space-1 $space-3;
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $color-secondary;
+  background-color: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+}
+
+// --- 현 운영 주요 시스템 -------------------------------------------------------
+
+.section {
+  margin-bottom: $space-8;
+}
+
+.sectionHeading {
+  margin-bottom: $space-6;
+  text-align: center;
+}
+
+.sectionTitle {
+  margin-top: $space-1;
+  font-family: $font-kr;
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.systemRow {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  list-style: none;
+  overflow: hidden;
+}
+
+.systemItem {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  min-width: 180px;
+  padding: $space-6 $space-4;
+  text-align: center;
+  border-top: 1px solid $color-border;
+
+  @include respond(md) {
+    border-top: none;
+    border-left: 1px solid $color-border;
+  }
+
+  &:first-child {
+    border-top: none;
+    border-left: none;
+  }
+}
+
+.systemIcon {
+  margin-bottom: $space-3;
+}
+
+.systemName {
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-lg;
+  font-weight: 800;
+  color: $color-secondary;
+}
+
+.systemDesc {
+  font-size: $text-xs;
+  line-height: 1.6;
+  color: $color-text-muted;
+}
+
+// --- CTA ------------------------------------------------------------------
+
+.ctaWrapper {
+  text-align: center;
+}

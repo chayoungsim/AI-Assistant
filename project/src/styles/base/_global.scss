@@ -9,7 +9,7 @@
 
 
 :root {
-  --header-height: 6.4rem;
+  --header-height: 8rem;
   --focus-ring: 2px solid var(--color-primary);
   --focus-offset: 2px;
 }
@@ -26,6 +26,7 @@ html {
   // 모달/aside 오픈 시 body.overflow=hidden으로 스크롤바가 사라져도
   // 뷰포트 폭이 바뀌지 않아 좌우 흔들림이 생기지 않습니다.
   scrollbar-gutter: stable;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -35,15 +36,15 @@ body {
   background-color: var(--color-background);
   @include custom-scrollbar;
   overflow-x: hidden;
+  letter-spacing: -.03em; 
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
 }
 
 a {
   color: var(--color-text);
   text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 #root {
@@ -85,4 +86,13 @@ a {
       z-index: 0;
     }  
 }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: rgba(0,0,0,.1)
+}
 
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,.2);
+  border-radius: 4px
+}

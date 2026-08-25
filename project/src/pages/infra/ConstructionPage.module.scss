@@ -1,0 +1,254 @@
+@use "@/styles/abstracts" as *;
+
+// --- 공통 헤더 --------------------------------------------------------------
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-secondary;
+}
+
+.section {
+  margin-bottom: $space-9;
+
+  &:last-of-type {
+    margin-bottom: $space-7;
+  }
+}
+
+.sectionHeading {
+  margin-bottom: $space-6;
+  text-align: center;
+}
+
+.sectionTitle {
+  margin-top: $space-1;
+  font-family: $font-kr;
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.sectionDesc {
+  margin-top: $space-2;
+  font-size: $text-sm;
+  color: $color-text-muted;
+}
+
+// --- 4대 관리 영역 카드 ------------------------------------------------------
+
+.areaGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  list-style: none;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.areaCard {
+  padding: $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+.areaTitle {
+  margin-bottom: $space-3;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-secondary;
+}
+
+.areaList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  list-style: none;
+}
+
+.areaItem {
+  position: relative;
+  padding-left: $space-4;
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    background-color: $color-text-muted;
+    border-radius: $radius-circle;
+  }
+}
+
+// --- 비교표 ------------------------------------------------------------------
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.compareTable {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  th,
+  td {
+    padding: $space-4;
+    font-size: $text-sm;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid $color-border;
+  }
+
+  thead th {
+    font-family: $font-en;
+    font-size: $text-xs;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $color-surface;
+    background-color: $color-primary;
+  }
+
+  tbody th {
+    width: 96px;
+    font-weight: 700;
+    color: $color-secondary;
+    background-color: $color-bg;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.cellList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: $space-3;
+
+    &::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: $color-text-muted;
+    }
+  }
+}
+
+// --- 프로세스 -----------------------------------------------------------------
+
+.processList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+  list-style: none;
+  counter-reset: none;
+
+  @include respond(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.processStep {
+  position: relative;
+  padding: $space-6 $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+
+  @include respond(md) {
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -#{$space-5 * 0.6};
+      width: $space-5 * 0.6;
+      height: 2px;
+      background-color: $color-border;
+      transform: translateY(-50%);
+    }
+  }
+}
+
+.processNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: $space-3;
+  font-family: $font-en;
+  font-size: $text-base;
+  font-weight: 800;
+  color: $color-surface;
+  background-color: $color-secondary;
+  border-radius: $radius-circle;
+}
+
+.processTitle {
+  margin-bottom: $space-3;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.processItemList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  list-style: none;
+}
+
+.processItem {
+  position: relative;
+  padding-left: $space-4;
+  font-size: $text-sm;
+  line-height: 1.6;
+  color: $color-text-muted;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    background-color: $color-text-muted;
+    border-radius: $radius-circle;
+  }
+}
+
+// --- CTA ----------------------------------------------------------------------
+
+.ctaWrapper {
+  text-align: center;
+}

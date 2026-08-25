@@ -1,0 +1,54 @@
+@use "@/styles/abstracts" as *;
+
+.pageHeader {
+  position: relative;
+  overflow: hidden;
+  height: 46rem;
+  margin: 0 auto $space-8;
+  text-align: center;
+  @include flex-col-c;
+  background-color: $color-primary;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  // 이미지 위 텍스트 가독성을 위한 어두운 오버레이
+  &::before {
+    content: "";
+    @include abs-fill;
+
+    z-index: 0;
+    background: linear-gradient(180deg, rgba($color-primary, 0.55) 0%, rgba($color-primary, 0.8) 100%);
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  padding: 0 $space-5;
+}
+
+.subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-family: $font-en;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-accent;
+}
+
+.title {
+  margin-bottom: $space-3;
+  font-family: $font-kr;
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $color-surface;
+}
+
+.lead {
+  font-size: $text-base;
+  line-height: 1.7;
+  color: rgba($color-surface, 0.85);
+}
